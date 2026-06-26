@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sattasabai Surfers</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell" aria-labelledby="gameTitle">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">SS</span>
+          <div>
+            <h1 id="gameTitle">Sattasabai Surfers</h1>
+          </div>
+        </div>
+
+        <section class="hud" aria-label="Game status">
+          <div class="chase-panel" aria-label="Chase distance">
+            <div class="mini-face mini-vijay" aria-hidden="true"><span></span></div>
+            <div class="chase-meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+              <span id="distanceFill"></span>
+            </div>
+            <div class="mini-face mini-udhayanidhi" aria-hidden="true"><span></span></div>
+            <div class="dash-status" aria-label="Dash meter">
+              <span>Dash</span>
+              <strong id="dashValue">Ready</strong>
+            </div>
+            <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute chase audio">Sound</button>
+          </div>
+        </section>
+      </header>
+
+      <section class="stage" aria-label="Game stage">
+        <canvas
+          id="gameCanvas"
+          width="960"
+          height="540"
+          aria-label="CM Vijay chases Udhayanidhi through obstacles"
+        ></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-panel" role="dialog" aria-labelledby="overlayTitle" aria-describedby="overlayText">
+            <div class="faceoff" aria-hidden="true">
+              <div class="portrait portrait-vijay"><span></span></div>
+              <div class="versus-line"></div>
+              <div class="portrait portrait-udhayanidhi"><span></span></div>
+            </div>
+            <p class="state-label" id="stateLabel">Ready</p>
+            <h2 id="overlayTitle">Sattasabai Surfers</h2>
+            <p id="overlayText">Control CM Vijay and catch Udhayanidhi.</p>
+            <button class="primary-action" id="primaryButton" type="button">Start Chase</button>
+          </div>
+        </div>
+
+        <div class="touch-controls" aria-label="Touch controls">
+          <button class="control-button" id="duckButton" type="button" aria-label="Duck">Duck</button>
+          <button class="control-button control-dash" id="dashButton" type="button" aria-label="Dash">Dash</button>
+          <button class="control-button control-primary" id="jumpButton" type="button" aria-label="Jump">Jump</button>
+        </div>
+      </section> 
+    </main>
+
+    <audio id="chaseAudio" preload="auto" loop crossorigin="anonymous">
+      <source src="https://www.orangefreesounds.com/wp-content/uploads/2018/09/Run-sound-effect.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="player.js"></script>
+    <script src="chaser.js"></script>
+    <script src="obstacles.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
